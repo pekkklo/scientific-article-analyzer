@@ -42,4 +42,13 @@ def ask_llm(question, context):
         }
     )
 
-    return response.message.content
+    content = response.message.content
+    thinking = response.message.thinking
+
+    if content and content.strip():
+        return content
+
+    if thinking and thinking.strip():
+        return thinking
+
+    return "Модель не сформировала ответ."

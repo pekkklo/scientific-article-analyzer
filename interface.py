@@ -1,8 +1,8 @@
 import gradio as gr
 from chunking import split_into_chunks
-from search_chunks import search
+from search_chunks import semantic_search
 from llm import ask_llm
-
+from embeddings import embed_chunks
 
 def create_interface(chunk_size, overlap):
 
@@ -27,13 +27,19 @@ def create_interface(chunk_size, overlap):
                 chunk_size=chunk_size,
                 overlap=overlap
             )
-
+            
+            chunks = embed_chunks(chunks)
+            
             result += f"\nДОКУМЕНТ: {file.name}\n"
             result += "=" * 60 + "\n"
 
             for question in question_list:
-                keywords = question.split()
-                found_chunks = search(chunks, keywords)
+                found_chunks = semantic_search(
+                    chunks,
+                    question,
+                    top_k=3,
+                    min_similarity=0.5
+                )
 
                 if not found_chunks:
                     result += f"\nВопрос: {question}\n"
@@ -46,7 +52,7 @@ def create_interface(chunk_size, overlap):
                 )
 
                 answer = ask_llm(question, context)
-
+                
                 result += f"\nВопрос: {question}\n"
                 result += f"Ответ: {answer}\n"
 
