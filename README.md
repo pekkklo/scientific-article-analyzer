@@ -1,130 +1,131 @@
-# Scientific Article Analyzer
+# Анализатор научных статей
 
-A local Python application for analyzing scientific articles in PDF format using semantic search and a locally running language model.
+Локальное Python-приложение для анализа научных статей в формате PDF с использованием семантического поиска и локальной языковой модели.
 
-## Features
+## Возможности
 
-- Extracts text from PDF documents.
-- Splits extracted text into overlapping chunks.
-- Generates text embeddings using BGE-M3.
-- Finds relevant passages using cosine similarity.
-- Generates answers to research questions using a local LLM.
-- Displays answers and source page numbers through a Gradio interface.
-- Supports multiple PDF documents and research questions.
+- Извлечение текста из PDF-документов.
+- Разбиение текста на перекрывающиеся фрагменты (чанки).
+- Создание векторных представлений текста с помощью BGE-M3.
+- Поиск релевантных фрагментов с использованием косинусного сходства.
+- Генерация ответов на исследовательские вопросы с помощью локальной LLM.
+- Отображение ответов и номеров страниц с найденными источниками.
+- Поддержка нескольких PDF-документов и исследовательских вопросов.
 
-## Architecture
+## Архитектура проекта
 
 ```text
-PDF documents
+PDF-документы
      |
      v
-Text extraction (PyMuPDF)
+Извлечение текста (PyMuPDF)
      |
      v
-Text chunking
+Разбиение на чанки
      |
      v
-Embeddings (BGE-M3)
+Создание embeddings (BGE-M3)
      |
      v
-Semantic search (cosine similarity)
+Семантический поиск (косинусное сходство)
      |
      v
-LLM (Ollama)
+Языковая модель (Ollama)
      |
      v
-Answers with source pages
+Ответы с указанием страниц источников
 ```
 
-## Technologies
+## Используемые технологии
 
-- Python
-- PyMuPDF
-- Gradio
-- NumPy
-- Ollama
-- BGE-M3 embeddings
-- T-lite-it-2.1 GGUF language model
+- **Python** — основной язык программирования.
+- **PyMuPDF** — извлечение текста из PDF.
+- **Gradio** — пользовательский интерфейс.
+- **NumPy** — математические операции и вычисление косинусного сходства.
+- **Ollama** — локальный запуск языковых моделей.
+- **BGE-M3** — модель для создания векторных представлений текста.
+- **T-lite-it-2.1 GGUF** — языковая модель для генерации ответов.
 
-## Requirements
+## Требования
 
-- Python
-- Ollama
-- Sufficient local hardware resources to run the selected models
+- Python.
+- Установленная Ollama.
+- Достаточные аппаратные ресурсы для локального запуска выбранных моделей.
 
-## Installation
+## Установка
 
-Clone the repository:
+Клонирование репозитория:
 
 ```bash
 git clone https://github.com/pekkklo/scientific-article-analyzer.git
 cd scientific-article-analyzer
 ```
 
-Create and activate a virtual environment:
+Создание виртуального окружения:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Установка зависимостей:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Download the models using Ollama:
+Загрузка моделей через Ollama:
 
 ```bash
 ollama pull hf.co/t-tech/T-lite-it-2.1-GGUF:Q4_K_M
 ollama pull hf.co/ggml-org/bge-m3-Q8_0-GGUF:Q8_0
 ```
 
-## Usage
+## Запуск приложения
 
-Start the application:
+Запуск приложения:
 
 ```bash
 python main.py 400 30
 ```
 
-The two arguments define:
+Параметры запуска:
 
-- `400` — chunk size in words.
-- `30` — overlap between consecutive chunks in words.
+- `400` — размер одного чанка в словах.
+- `30` — количество слов, на которое соседние чанки перекрываются.
 
-Open the local Gradio interface at:
+После запуска пользовательский интерфейс будет доступен по адресу:
 
 ```text
 http://127.0.0.1:7860
 ```
 
-Upload PDF documents, enter research questions (one per line), and start the analysis.
+Загрузите PDF-документы, введите исследовательские вопросы (каждый с новой строки) и запустите анализ.
 
-## Project Structure
+## Структура проекта
 
 ```text
 scientific-article-analyzer/
-├── main.py
-├── interface.py
-├── pdf_parser.py
-├── chunking.py
-├── search_chunks.py
-├── embeddings.py
-├── llm.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── main.py             # Точка входа в приложение
+├── interface.py        # Пользовательский интерфейс Gradio
+├── pdf_parser.py       # Извлечение текста из PDF
+├── chunking.py         # Разбиение текста на чанки
+├── search_chunks.py    # Поиск релевантных фрагментов
+├── embeddings.py       # Создание векторных представлений
+├── llm.py              # Взаимодействие с языковой моделью
+├── requirements.txt   # Зависимости проекта
+├── .gitignore
+└── README.md
 ```
 
-## Notes
+## Особенности реализации
 
-- All language model inference and embedding generation are performed locally through Ollama.
-- No paid external API is required.
-- Semantic search uses NumPy and cosine similarity; no vector database is required.
-- Generated answers are based on retrieved passages from the uploaded documents.
+- Генерация embeddings и ответы языковой модели выполняются локально через Ollama.
+- Для работы не требуются платные внешние API.
+- Семантический поиск реализован с помощью NumPy и косинусного сходства.
+- Для хранения векторов не используется отдельная векторная база данных.
+- Ответы формируются на основе найденных фрагментов загруженных документов.
 
-## License
+## Назначение проекта
 
-This project is intended for educational and portfolio purposes.
+Проект разработан в учебных и портфолио-целях для демонстрации применения локальных языковых моделей, векторных представлений текста и семантического поиска при анализе научной литературы.
